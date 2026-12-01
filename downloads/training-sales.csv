@@ -1,0 +1,3 @@
+sale_id,sale_date,sales_area,product,category,quantity,unit_price_eur,production_unit_cost_eur
+1,2026-01-10,North,Desk lamp,Lighting,6,50.00,30.00
+2,2026-01-12,South,Desk lamp,Lighting,4,50.00,30.00
