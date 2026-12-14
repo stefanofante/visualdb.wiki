@@ -2,17 +2,17 @@
 
 [Home](https://github.com/stefanofante/visualdb/wiki) · [Previous](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV) · [Next](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area)
 
-**Goal:** use the same `training.training_sales` table through three saved views. A sheet and form can change records; a report reads them.
+**Goal:** use the same `training_sales` table through three saved views. A sheet and form can change records; a report reads them.
 
-**Start:** finish [path 2](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV). There must be two rows with quantities **6** (North) and **4** (South). The following edits are intentional and affect only the separate `training` database.
+**Start:** finish [path 2](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV). There must be two rows with quantities **6** (North) and **4** (South). The following edits are intentional and affect only the separate `training.sqlite` database.
 
 ## 1. Create a sheet and change a quantity
 
-Choose **Sheet** in the side menu, then **New sheet**. Enter:
+Open **training.sqlite**. Choose **+** beside **Sheets** in the explorer. Enter:
 
 - **Sheet name:** `Training sales sheet`
 - **...or new application:** `Training` (or select **Training** in **Application** if it already exists)
-- **Connection:** `training`
+- **Connection:** `training.sqlite`
 - **Main table:** `training_sales`
 - **Columns:** keep all columns selected
 - **Related tables (read-only):** leave empty
@@ -31,7 +31,7 @@ Wait for **Changes saved.** The grid should now show North quantity **8**. An ed
 
 ## 2. Create a form and edit the second record
 
-Choose **Form → New form**. Enter **Form name = Training sales form**. Use **Application = Training** (the screenshots enter the same name in **...or new application**), **Connection = training**, **Main table = training_sales** and keep all **Columns**. Leave related tables empty. Click **Save**, then **Open**.
+Choose **+** beside **Forms** in the explorer. Enter **Form name = Training sales form**. Use **Application = Training** (the screenshots enter the same name in **...or new application**), **Connection = training.sqlite**, **Main table = training_sales** and keep all **Columns**. Leave related tables empty. Click **Save**, then **Open**.
 
 [![New form using the same training_sales table](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-new-form.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-new-form.png)
 
@@ -43,7 +43,7 @@ In **Review pending changes**, confirm the correct record and click **Save chang
 
 ## 3. Create a report and find the changed row
 
-Choose **Report → New report**. Enter **Report name = Training sales report**, choose application **Training**, and leave **Query builder** selected. Set **Connection = training**, **Main table = training_sales**, keep all **Columns**, and leave **Related tables** empty. Click **Save**, then **Open**.
+Choose **+** beside **Reports** in the explorer. Enter **Report name = Training sales report**, choose application **Training**, and leave **Query builder** selected. Set **Connection = training.sqlite**, **Main table = training_sales**, keep all **Columns**, and leave **Related tables** empty. Click **Save**, then **Open**.
 
 [![New report in Query builder mode using the same table and columns](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-new-report.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-new-report.png)
 

@@ -8,7 +8,7 @@
 
 ## 1. Open the ready-made revenue analysis
 
-Choose **Sample database** from the side menu. Find **Sales, costs and margins** and click its **Open analysis** button. Confirm **Period start = 2026-01-01** and **Period end = 2026-01-31** above the grid. If you change either, click **Apply filters**. These dates select sales by `sale_date`.
+Choose **Home → Open demo database**. Find **Sales, costs and margins** and click its **Open analysis** button. Confirm **Period start = 2026-01-01** and **Period end = 2026-01-31** above the grid. If you change either, click **Apply filters**. These dates select sales by `sale_date`.
 
 The analysis is **Revenue by sales area**. Click **Expand analysis** for a larger chart; **Restore layout** brings the grid back. The source/category/value context is separate from the customizable chart title.
 

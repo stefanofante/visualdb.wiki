@@ -1,10 +1,6 @@
 # DBVisual user guide
 
-Learn DBVisual by following five short workflows with editable demonstration data.
-
-> **Release in preparation: DBVisual 1.2.2.0.** The five workflows were personally run on 1 December 2026 against [source commit 0eacc1f58ea0ce18e19059ee95fbab1bdad4b434](https://github.com/stefanofante/visualdb/commit/0eacc1f58ea0ce18e19059ee95fbab1bdad4b434). The README/Help access link is delivered by [6544147](https://github.com/stefanofante/visualdb/commit/6544147006879e5df02f299ea786b05fa61291a5) and was checked with the bundled offline manual still open. Screenshots are actual PNG captures of the application in Windows web mode, Chromium 159, 100% zoom, Compact density and Light appearance, using an initially empty profile and a fresh sample database. They are not mockups.
-
-The current latest published installer may precede this work. Use a build of the identified revision when following the release-specific controls. See the [README installation instructions](https://github.com/stefanofante/visualdb#readme); from a configured source checkout, `python main.py --mode web` opens the local application. This guide verifies web-mode workflows, not native file dialogs or installed macOS packages.
+Start from **Home**. Open an existing file or try a worked example with a personal copy of the demo. These pages follow the source version on [master](https://github.com/stefanofante/visualdb/tree/master). Installed releases can have different controls. Some illustrations show an earlier layout.
 
 ## Choose a path
 
@@ -15,18 +11,15 @@ The current latest published installer may precede this work. Use a build of the
 | [3. Create a sheet, form and report](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report) | Three saved views of the same data and verified edits. |
 | [4. Understand revenue by sales area](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area) | A 500 EUR pie with 60%/40% shares and traceable source rows. |
 | [5. Use the discount notebook](https://github.com/stefanofante/visualdb/wiki/Use-the-discount-notebook) | A result table and a bar changing from +4 to +10 units. |
+| [6. Trace an optical measurement](https://github.com/stefanofante/visualdb/wiki/Work-with-measurements) | A reusable dashboard with a gauge and the underlying measurements. |
+| [7. Use the assistant and MCP](https://github.com/stefanofante/visualdb/wiki/Use-the-assistant-and-MCP) | A reviewed proposal for a sheet or report and a limited external client grant. |
+| [8. Share a record form](https://github.com/stefanofante/visualdb/wiki/Share-a-record-form) | A scoped HTTPS form with an expiry and a way to revoke it. |
 
 ## Before you start
 
-1. Open DBVisual. If the side menu is hidden, click **Menu**.
-2. Choose **Sample database**. On first use, DBVisual creates a writable personal copy and registers **DBVisual Demo**. Later uses preserve your edits.
-3. For the figures in paths 4 and 5, use the unmodified January 2026 demo sales: 6 North and 4 South units of Desk lamp, each at 50 EUR, with production unit cost 30 EUR. If you have already changed your demo, use a separate clean installation/profile rather than deleting personal data.
-4. Paths 2 and 3 use a separate `training` database, so their edits leave the original demo totals intact. On Windows the examples use the non-personal folder `C:\DBVisualGuide`; create it before path 2, or substitute another writable folder. Folder creation and CSV download use your operating system/browser; the remaining steps happen in DBVisual.
+- Choose **Open demo database** on Home. The first use creates a writable copy and registers **DBVisual Demo**. Later uses preserve your edits. Older copies can have fewer sales or different definitions.
+- Paths 2 and 3 use a separate SQLite file named `training.sqlite`. Choose a writable folder and [download the training sales CSV](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/downloads/training-sales.csv).
+- Paths 4 and 5 use the original January 2026 sales. North sold six units and South sold four. The price was EUR 50 and unit production cost was EUR 30.
+- **Help** in the header works offline. Its **Online user guide** link opens this Wiki in a browser.
 
-No production data, credentials or personal paths appear in the screenshots. Every illustrated application procedure was executed; **none of the five paths remains pending verification**. Click a screenshot to open its full-resolution PNG. Wide tables can be scrolled horizontally.
-
-The in-app **Help** remains available offline. **Help → Online user guide** opens this Wiki in another tab. The Wiki needs internet access.
-
-[Download the training sales CSV](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/downloads/training-sales.csv) · [Project README](https://github.com/stefanofante/visualdb#readme) · [Changelog](https://github.com/stefanofante/visualdb/blob/master/CHANGELOG.md)
-
-[![Help preserves the offline manual and links to the Online user guide](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/00-help-online-and-offline.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/00-help-online-and-offline.png)
+[Installation and features](https://github.com/stefanofante/visualdb#readme)

@@ -6,9 +6,9 @@
 
 **Before you start:** use the fresh January demo sales, not `training_sales`. The period contains **10 units** of Desk lamp in total, sold at **50 EUR** each, with production unit cost **30 EUR**. Current revenue is **500 EUR**, production cost **300 EUR**, and gross margin **200 EUR**. Purchase spending is separate and is not subtracted again.
 
-## 1. Open the notebook from Sample database
+## 1. Open the notebook from Home
 
-Choose **Sample database** in the side menu. Find **Discount impact — Python notebook** and click **Open notebook**. The notebook is named **Discount impact**, with input **Report “Sales notebook input”**. Opening it executes no cell.
+Choose **Home → Open demo database**. Find **Discount impact — Python notebook** and click **Open notebook**. The notebook is named **Discount impact**, with input **Report “Sales notebook input”**. Opening it executes no cell.
 
 [![Sample database entry for the Discount impact notebook](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-open-notebook.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-open-notebook.png)
 
@@ -67,13 +67,17 @@ Click the Desk lamp bar. **Chart value details** identifies the notebook, produc
 
 [![Notebook chart detail with the output row and linked input sales](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-lineage.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-lineage.png)
 
-The notebook's input report covers all sales; the choices cell selects the period and area used in this calculation. A read revision with eight input sales does not mean all eight enter the January result. The January output links only sale 1 and sale 2.
+The input report covers all sales. The period and area you chose determine which ones enter the calculation. The January result links only sales 1 and 2.
 
 **Interpretation:** additional units are assumed to have the same quantity-weighted discounted price and average production cost as the selected product/period. This is a scenario, not a demand forecast. Products already losing money are identified separately. A positive original margin with zero or negative discounted unit margin is labeled **Margin cannot be recovered by increasing volume**; no misleading zero bar is drawn.
 
-Use **Save** to keep your edited notebook, if desired. The revenue pie remains available separately through **Sample database → Sales, costs and margins → Open analysis**. The notebook does not change the underlying sale quantities or prices.
+Use **Save** to keep your edited notebook, if desired. The revenue pie remains available separately through **Home → Open demo database → Sales, costs and margins → Open analysis**. The notebook does not change the underlying sale quantities or prices.
 
-**Verified result:** a clean kernel produced **+4** units at 10%; changing the cell and rerunning produced **+10** units at 20%, with matching table values and chart labels.
+## Try two products with the same name
+
+In a fresh demo, set the start and end dates to `2026-04-01` and `2026-04-30`. Choose `North` and `discount = 0.10`. Run all cells. For product 102, ten units at EUR 100 give EUR 900 after the discount. Production costs EUR 600. The EUR 300 margin is 33.33% of the discounted revenue.
+
+Select `All` and run again. Product 101 has the same name and zero revenue. Its margin percentage is undefined. Check the distinct identifiers and the input rows. Link **Discounted revenue** to a report or use **Discounted margin** as a scalar in a sheet formula.
 
 
 [Home](https://github.com/stefanofante/visualdb/wiki) · [Previous](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area)

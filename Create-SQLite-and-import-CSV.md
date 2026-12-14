@@ -14,13 +14,11 @@ sale_id,sale_date,sales_area,product,category,quantity,unit_price_eur,production
 
 ## 1. Create SQLite
 
-In **Connections**, click **Create database**. Set **Database type** to **SQLite**, **File name** to `training.sqlite` and **Folder** to `C:\DBVisualGuide` (or your own writable folder). Click **Create**. Choose an unused filename; DBVisual does not overwrite an existing database.
+On **Home**, click **Create database**. Set **Database type** to **SQLite**, **File name** to `training.sqlite` and **Folder** to `C:\DBVisualGuide` (or your own writable folder). Click **Create**. Choose an unused filename; DBVisual does not overwrite an existing database.
 
 [![Create database dialog set to SQLite with a non-personal training path](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-create-sqlite.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-create-sqlite.png)
 
-A saved connection named **training** appears, derived from the filename. On its card, click **Open database**. Confirm that **Open database** reads **training**. The empty database immediately offers **Create table** and **Import CSV**.
-
-[![Empty training database with Import CSV and Create table available](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-empty-database.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-empty-database.png)
+The new database opens immediately. Check that the header shows **training.sqlite**, then choose **Import CSV**.
 
 ## 2. Read the preview before importing
 
@@ -45,7 +43,7 @@ Click **Review DDL**. In **Review and execute**, confirm the SQL creates `traini
 
 [![Review and execute dialog with the SQLite table definition](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-review-ddl.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-review-ddl.png)
 
-Wait for **Table training_sales created and loaded.** Expand **training_sales** and click **View data**.
+Wait for **Table training_sales created and loaded.** Choose **Data** and select **Open** beside **training_sales**.
 
 [![Imported North and South rows in training_sales](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-imported-rows.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-imported-rows.png)
 
