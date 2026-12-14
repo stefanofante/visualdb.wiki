@@ -25,6 +25,20 @@ The discount is a fraction: **0.10 means 10%**. The following cells read sales, 
 
 [![Notebook toolbar with Run all and the initial parameter cell](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-notebook-run-all.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-notebook-run-all.png)
 
+## Run the right cells
+
+The number on the left identifies the position of a cell. The number in brackets shows when it ran in this kernel. Select the calculation and use **Run through this cell** to run its inputs first. **Run from this cell** uses the inputs already in memory. After changing the discount, use **Run all**. If the calculation is out of date, publishing stops. The January totals after discount are EUR 450 revenue and EUR 150 margin at 10%, then EUR 400 and EUR 100 at 20%.
+
+Use **Shift+Enter** to run and advance, **Ctrl+Enter** to stay or **Alt+Enter** to insert a new cell. **Ctrl+Space** completes variable names and `dbv` calls. Inspect the active variables and fields from the toolbar. Undo and redo cover structural edits. If you close before saving, reopen the notebook and review the local code draft before running it.
+
+Expand the output to browse published rows in groups of 200 or drag the lower edge of a chart to resize it. An ordinary table preview shows up to 200 rows. A publication can hold 50,000 rows. Save after execution finishes to retain the results. A failed or interrupted cell discards its pending publications.
+
+## Reuse a calculation
+
+Link a saved table to a report and create a dashboard from the report. Choose a published scalar in the formula editor of a sheet. If the source rows change, return to the producing cell and recalculate before refreshing the consumer. Authorized MCP reads check the same saved result and return the total row count and a partial-response flag.
+
+For ACUSTICA, choose the Python action beside a saved input or result. On a workbook source tab, search by cell address or formula and open its coordinates, values and formulas in a notebook. Check the source name and scope before running the first cell.
+
 ## 2. Check the 10% result
 
 Wait for **Kernel: idle** and scroll below the publishing cell. Find **Published: Discount impact by product**. The table names its notebook and producing cell. The first columns show the existing sales and discounted margin:
