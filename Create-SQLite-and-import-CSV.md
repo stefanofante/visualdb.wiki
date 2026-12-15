@@ -1,55 +1,42 @@
-# 2. Create SQLite and import CSV
+# 2. Import sales from a CSV file
 
-[Home](https://github.com/stefanofante/visualdb/wiki) · [Previous](https://github.com/stefanofante/visualdb/wiki/Open-an-existing-database) · [Next](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report)
+[Download training-sales.csv](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/downloads/training-sales.csv). If the browser displays the rows, use **Save as** and keep the `.csv` extension. The file contains two sales of desk lamps. It uses UTF-8 and has column names in the first row.
 
-**Goal:** create a separate SQLite database and import a small CSV with an editable primary key.
+## Create the database
 
-**Before you start:** create a writable folder such as `C:\DBVisualGuide`. [Download training-sales.csv](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/downloads/training-sales.csv). If your browser displays CSV text, use **Save as** or **Save link as** and retain the `.csv` extension. The file is UTF-8, uses commas between columns, a point for decimals and year-month-day dates.
+1. On **Home**, choose **Create database** and select **SQLite**.
+2. Enter `training` as the file name. Choose a folder where you can save files and select **Create**. DBVisual adds the extension.
+3. Check that the open database is `training.sqlite`. If that file already exists, choose another name and use it throughout this guide.
 
-```csv
-sale_id,sale_date,sales_area,product,category,quantity,unit_price_eur,production_unit_cost_eur
-1,2026-01-10,North,Desk lamp,Lighting,6,50.00,30.00
-2,2026-01-12,South,Desk lamp,Lighting,4,50.00,30.00
-```
+## Check the import
 
-## 1. Create SQLite
+In **Database**, choose **Import CSV**. Enter `training_sales` in **New table name** and upload `training-sales.csv`. Under **How the file is written**, select **Comma** for the column delimiter, **Point** for the decimal separator and **Year-month-day** for dates.
 
-On **Home**, click **Create database**. Set **Database type** to **SQLite**, **File name** to `training.sqlite` and **Folder** to `C:\DBVisualGuide` (or your own writable folder). Click **Create**. Choose an unused filename; DBVisual does not overwrite an existing database.
+Compare **As written in the file** with **As it will be stored**. The preview should show two rows and eight columns.
 
-[![Create database dialog set to SQLite with a non-personal training path](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-create-sqlite.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-create-sqlite.png)
+| Fields | Type | First sale |
+| --- | --- | --- |
+| `sale_id`, `quantity` | Whole number | 1 and 6 |
+| `sale_date` | Date | 2026-01-10 |
+| `sales_area`, `product`, `category` | Text | North, Desk lamp, Lighting |
+| `unit_price_eur`, `production_unit_cost_eur` | Decimal number | 50.00 and 30.00 |
 
-The new database opens immediately. Check that the header shows **training.sqlite**, then choose **Import CSV**.
+Choose `sale_id` as the **Primary key** so you can edit each sale later. **No key (browse only)** leaves the table read-only in the editor.
 
-## 2. Read the preview before importing
+[![CSV preview showing both sales and sale_id as the primary key](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/sales-csv.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/sales-csv.png)
 
-Click **Import CSV**. Enter `training_sales` in **New table name** and upload `training-sales.csv` with the upload control.
+In your own files, check codes and dates before importing. DBVisual keeps codes such as `00123` as text. Use **Keep as text** for other columns whose original spelling matters. SQLite also proposes text if it cannot preserve a decimal exactly. A primary key needs a distinct, nonempty value in every row after conversion.
 
-Under **How the file is written**, confirm **Column delimiter = Comma (,)**, **Decimal separator = Point (12.50)**, **Dates = Year-month-day** and **Times = 24 hours (13:30)**. The preview should show:
+## Create the table and read the rows
 
-| Column(s) | Will be stored as |
-| --- | --- |
-| sale_id, quantity | Whole number |
-| sale_date | Date |
-| sales_area, product, category | Text |
-| unit_price_eur, production_unit_cost_eur | Decimal number |
+1. Choose **Review DDL**. Check that the SQL creates `training_sales` and gives `sale_id` the `PRIMARY KEY` constraint.
+2. Choose **Execute** to create and load the table. If you choose **Stop** during loading, DBVisual cancels the import and leaves no new table.
+3. In **Data**, choose **Open** beside `training_sales`. You should see six lamps sold in North and four in South. Both sales have a unit price of €50 and a production cost of €30 per lamp.
 
-Compare **As written in the file** with **As it will be stored**. Leave **Keep as text** empty for this file. **Primary key** should be **sale_id**; select it if necessary. The note must say **2 rows**. A key allows sheet/form editing; **No key (browse only)** deliberately creates a read-only table view.
+[![SQL for the training_sales table before execution](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/sales-create.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/sales-create.png)
 
-[![CSV preview showing inferred types, original and stored values, and sale_id as Primary key](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-csv-preview.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-csv-preview.png)
+Keep this file open for the [sheet, form and report exercise](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report). To repeat the import in the same file, use a new table name.
 
-## 3. Review and execute
+---
 
-Click **Review DDL**. In **Review and execute**, confirm the SQL creates `training_sales`, with `sale_id` as **PRIMARY KEY**. Click **Execute**. This creates and loads the table; merely uploading a file does not create it.
-
-[![Review and execute dialog with the SQLite table definition](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-review-ddl.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-review-ddl.png)
-
-Wait for **Table training_sales created and loaded.** Choose **Data** and select **Open** beside **training_sales**.
-
-[![Imported North and South rows in training_sales](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-imported-rows.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/02-imported-rows.png)
-
-**Check:** row 1 is North, quantity **6**, unit price **50**; row 2 is South, quantity **4**, unit price **50**. Both have production unit cost **30**. The imported database values were read back and checked, not just inferred from the preview.
-
-Continue with [path 3](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report) using this same connection and table. If repeating the import, use another table/database name; this procedure does not replace existing tables.
-
-
-[Home](https://github.com/stefanofante/visualdb/wiki) · [Previous](https://github.com/stefanofante/visualdb/wiki/Open-an-existing-database) · [Next](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report)
+[Home](https://github.com/stefanofante/visualdb/wiki) | [Previous · Open an existing database](https://github.com/stefanofante/visualdb/wiki/Open-an-existing-database) | [Next · Edit and report on the same sales](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report)

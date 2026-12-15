@@ -1,48 +1,42 @@
-# 4. Understand revenue by sales area
+# 4. Trace revenue to individual sales
 
-[Home](https://github.com/stefanofante/visualdb/wiki) · [Previous](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report) · [Next](https://github.com/stefanofante/visualdb/wiki/Use-the-discount-notebook)
+The North slice accounts for 60% of January revenue. You can trace the €300 behind it to a single sale.
 
-**Question:** where did the January revenue come from, and which records produced a slice?
+## Select January in the demo database
 
-**Before you start:** use the unmodified **DBVisual Demo**, not the edited `training` table from path 3. January 2026 contains two Desk lamp sales: North quantity 6 and South quantity 4, both priced at 50 EUR.
+1. Choose **Home → Open demo database**. Under **Sales, costs and margins**, choose **Open analysis**. The chart uses the demo sales, so the changes in `training.sqlite` have no effect here.
+2. Set **Period start** to `2026-01-01` and **Period end** to `2026-01-31`. Choose **Apply filters**.
+3. In **Revenue by sales area**, check that **All filtered rows** covers two rows. Clear any search or column filters if you see fewer. **Expand analysis** gives the chart more room.
 
-## 1. Open the ready-made revenue analysis
+[![January revenue by sales area with North at 60% and South at 40%](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/revenue-january.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/revenue-january.png)
 
-Choose **Home → Open demo database**. Find **Sales, costs and margins** and click its **Open analysis** button. Confirm **Period start = 2026-01-01** and **Period end = 2026-01-31** above the grid. If you change either, click **Apply filters**. These dates select sales by `sale_date`.
+The formula `quantity * unit_price_eur` gives revenue for each sale. The chart adds those amounts by `sales_area`. Choose **Show chart data** to see the amounts and shares behind the labels.
 
-The analysis is **Revenue by sales area**. Click **Expand analysis** for a larger chart; **Restore layout** brings the grid back. The source/category/value context is separate from the customizable chart title.
+| Area | Calculation | Revenue | Share of €500 |
+| --- | --- | ---: | ---: |
+| North | 6 × €50 | €300 | 0.6 = 60% |
+| South | 4 × €50 | €200 | 0.4 = 40% |
 
-[![Revenue by sales area with North 300 EUR, South 200 EUR and total 500 EUR](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/04-revenue-pie.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/04-revenue-pie.png)
+## Find the sale behind North
 
-Read the result:
+Close the data table and select the **North** slice. **Chart value details** lists one contributing record. Look for `sale_id` 1, dated January 10. Scroll across the row to compare quantity, price and calculated revenue.
 
-| Area | Revenue | Share of selected-period revenue |
-| --- | ---: | ---: |
-| North | 300 EUR | 60% |
-| South | 200 EUR | 40% |
-| **Total / denominator** | **500 EUR** | **100%** |
+[![The North slice comes from six lamps sold on January 10](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/revenue-north.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/revenue-north.png)
 
-The category is the actual column **sales_area**. The plotted value is **sum(revenue_eur)**, where **revenue_eur = quantity * unit_price_eur**. **100% = 500 EUR** is the denominator of the slice percentages, not the number of sales or quantities sold.
+Choose **Locate \[1\] in source** to select the sale in the sheet. Close the dialog and choose **Restore layout** if the chart fills the page. If DBVisual cannot trace a query or notebook result to a database key, the details show the contributing result rows.
 
-## 2. See the values actually drawn
+## Try a different quantity without saving it
 
-Click **Show chart data**. The **Chart data** dialog lists the plotted categories, amounts, shares and the source context. North's share is **0.6**, equivalent to **60%**; South's is 0.4. Click **Close**.
+Change the North quantity from **6** to **8** and press **Enter**. In **Preview**, North rises to **€400**, South stays at €200 and the total becomes **€600**. Choose **Discard edits** and confirm. Check that the total returns to €500 before you [try the discount notebook](https://github.com/stefanofante/visualdb/wiki/Use-the-discount-notebook).
 
-[![Chart data dialog with the actual North and South plotted values](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/04-chart-data.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/04-chart-data.png)
+The analysis checks for external changes every 10 seconds by default. In **Analysis settings**, set **Reread every (s)** to zero to stop automatic checks. If you see **Stale**, the last read failed. The chart still shows the previous result.
 
-## 3. Trace the North slice to its sale
+## Check the margin for the same period
 
-Click inside the **North** slice. **Chart value details** opens. Read the source, operation, valid contribution count, formulas and the table of contributing records.
+In the demo index, choose **Open form: Sales and margins** and select the same dates and all areas. Ten lamps at a production cost of €30 each cost €300. Gross margin is €500 − €300 = **€200**, or **40%** of revenue.
 
-[![North slice detail with source key, quantity 6, unit price 50 and revenue 300](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/04-north-contributors.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/04-north-contributors.png)
+For a grouped report with a margin percentage column, choose **Grouping and subtotals → Ratio of sums (%)**. Select the percentage column, use gross margin as **Numerator** and revenue as **Denominator**. DBVisual divides the totals for each group. A missing or zero revenue total leaves the percentage blank.
 
-The key is **Record [1]**, with **sale_id = 1**, **sale_date = 2026-01-10**, **sales_area = North**, **product = Desk lamp**, **quantity = 6**, **unit_price_eur = 50.00** and **revenue_eur = 300**. Scroll the detail table horizontally to see columns beyond the right edge. The formula shown above it names the actual source columns, even if a legend is renamed.
+---
 
-Recalculate the contribution: **6 × 50 EUR = 300 EUR**. There is one contributing North sale in this period, so its sum equals the **300 EUR** slice. The two area totals sum to **500 EUR**. These values were also checked against the actual SQLite sales rows.
-
-**Locate [1] in source** selects the keyed row in the source grid; after **Close**, use **Restore layout** if the chart is expanded. **Series settings** opens graphical settings separately from the contributor data. A SQL/notebook result without a verifiable database link describes its result rows instead of inventing source-table links.
-
-Do not change the demo quantities if you want to reproduce the notebook's +4/+10 results next. The optional training edits in path 3 are deliberately separate.
-
-
-[Home](https://github.com/stefanofante/visualdb/wiki) · [Previous](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report) · [Next](https://github.com/stefanofante/visualdb/wiki/Use-the-discount-notebook)
+[Home](https://github.com/stefanofante/visualdb/wiki) | [Previous · Edit and report on the same sales](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report) | [Next · Calculate the effect of a discount](https://github.com/stefanofante/visualdb/wiki/Use-the-discount-notebook)

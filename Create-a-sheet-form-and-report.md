@@ -1,59 +1,51 @@
-# 3. Create a sheet, form and report
+# 3. Edit and report on the same sales
 
-[Home](https://github.com/stefanofante/visualdb/wiki) · [Previous](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV) · [Next](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area)
+Open `training.sqlite` from the [CSV import](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV). In this exercise you will change two quantities in `training_sales`. The sheet, form and report all use that table. The separate demo database keeps its original sales.
 
-**Goal:** use the same `training_sales` table through three saved views. A sheet and form can change records; a report reads them.
+## Change the North sale in a sheet
 
-**Start:** finish [path 2](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV). There must be two rows with quantities **6** (North) and **4** (South). The following edits are intentional and affect only the separate `training.sqlite` database.
+1. Choose **+** beside **Sheets** in the explorer. Name the sheet `Training sales sheet` and create an application named `Training`, or select it if it already exists.
+2. Select the connection for `training.sqlite` and the main table `training_sales`. Keep all eight columns and leave related tables empty. Choose **Save**, then **Open**.
+3. Find `sale_id` 1 in North. Double-click `quantity`, replace **6** with **8** and press **Enter**.
+4. Choose **Save**. In **Review pending changes**, check the key and the change from 6 to 8. Choose **Save changes** to write the row or **Keep editing** to return to the grid.
 
-## 1. Create a sheet and change a quantity
+[![Review for sale 1 showing the quantity change from 6 to 8](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/sales-review.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/sales-review.png)
 
-Open **training.sqlite**. Choose **+** beside **Sheets** in the explorer. Enter:
+Press **F8** to find the next invalid value. If another user has saved the same row, compare the original, your edit and the current value before choosing **Apply choices and retry**.
 
-- **Sheet name:** `Training sales sheet`
-- **...or new application:** `Training` (or select **Training** in **Application** if it already exists)
-- **Connection:** `training.sqlite`
-- **Main table:** `training_sales`
-- **Columns:** keep all columns selected
-- **Related tables (read-only):** leave empty
+## Change the South sale in a form
 
-The table/column controls appear after the connection schema loads. Click **Save**, then **Open** on the new sheet's card.
+1. Choose **+** beside **Forms**. Name the form `Training sales form` and select **Record editor**.
+2. Select **Training**, the same connection and `training_sales`. Keep all columns and leave related tables empty. Choose **Save**, then **Open**.
+3. Use the record arrows to find `sale_id` 2 in South. Change `quantity` from **4** to **5**.
+4. Choose **Save**, check the record in the review and choose **Save changes**.
 
-[![New sheet with the training connection, training_sales table and all columns](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-new-sheet.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-new-sheet.png)
+To change the arrangement of fields, open **Edit layout → Generate layout**. Preview the selected fields and lookups, then choose **Use this layout** to put them in the draft. You can undo moves and resize fields before choosing **Save layout**.
 
-In the row where **sale_id = 1** and **sales_area = North**, double-click **quantity**, replace **6** with **8**, and press **Enter**. Click **Save**. In **Review pending changes**, check that quantity changes from 6 to 8, then click **Save changes**.
+## Check both edits in a report
 
-[![Review pending changes for the North quantity changing from 6 to 8](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-sheet-review.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-sheet-review.png)
+Choose **+** beside **Reports** and name the report `Training sales report`. Select **Training** and **Query builder**. Choose the same connection, table and columns. Save and open the report.
 
-Wait for **Changes saved.** The grid should now show North quantity **8**. An edit in a cell is a draft until the review is saved.
+Enter `South` in **Search in the report...**. The grid shows sale 2 with quantity **5**. The load count stays at two because search filters the rows already in memory. Clear the search to see both sales. If the report was open during the edits, choose **Load data** to read the saved values.
 
-[![Saved sheet showing the updated North quantity](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-sheet-saved.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-sheet-saved.png)
+## Total the quantities
 
-## 2. Create a form and edit the second record
+Open **Grouping and subtotals**. Set **Group by (levels)** to `sales_area`, **Subtotal field** to `quantity` and **Aggregate** to `sum`. Choose **Apply grouping**.
 
-Choose **+** beside **Forms** in the explorer. Enter **Form name = Training sales form**. Use **Application = Training** (the screenshots enter the same name in **...or new application**), **Connection = training.sqlite**, **Main table = training_sales** and keep all **Columns**. Leave related tables empty. Click **Save**, then **Open**.
+| Area | Lamps sold |
+| --- | ---: |
+| North | 8 |
+| South | 5 |
+| **Grand total** | **13** |
 
-[![New form using the same training_sales table](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-new-form.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-new-form.png)
+[![Report grouped by sales area with subtotals of 8 and 5 and a grand total of 13](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/sales-totals.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/sales-totals.png)
 
-The form starts at **Record 1 of 2**. Click the right-arrow **Next record** control to reach **Record 2 of 2**. Confirm **sales_area = South**, change **quantity** from **4** to **5**, then click **Save**.
+Choose **Views** to save this grouping or **Clear** to return to the detail rows. Grouped CSV, HTML and Excel reports include subtotals and the grand total. Sheet exports contain the detail rows on the loaded page.
 
-[![Second form record with South quantity edited to 5](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-form-edit.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-form-edit.png)
+When two products share a name, group by their identifier and set **First level label** to the name. Use **Additional key fields** if a combination of columns identifies a group. You can try this with the two April products in the [discount example](https://github.com/stefanofante/visualdb/wiki/Use-the-discount-notebook).
 
-In **Review pending changes**, confirm the correct record and click **Save changes**. Wait for **Changes saved.** This writes the same table used by the sheet; it does not create a separate form-specific copy of the sales.
+If a report reaches its row limit, subtotals and exports cover only the rows loaded. Narrow the query or raise the limit before using the totals.
 
-## 3. Create a report and find the changed row
+---
 
-Choose **+** beside **Reports** in the explorer. Enter **Report name = Training sales report**, choose application **Training**, and leave **Query builder** selected. Set **Connection = training.sqlite**, **Main table = training_sales**, keep all **Columns**, and leave **Related tables** empty. Click **Save**, then **Open**.
-
-[![New report in Query builder mode using the same table and columns](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-new-report.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-new-report.png)
-
-The report loads automatically and says **2 rows loaded.** Type `South` in **Search in the report...**. The visible grid narrows to row **sale_id = 2**, quantity **5**. The load status still counts the two loaded database rows; searching changes the rows displayed. Clear the search with its **Clear** control to show both records again.
-
-[![Report filtered to South with the quantity saved in the form](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-report-filter.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/03-report-filter.png)
-
-**Verified result:** the shared SQLite table contains North quantity **8** and South quantity **5**. The report displays the saved form change. Use **Load data** to reread after changes made in another open view. Report cells are read-only.
-
-The original **DBVisual Demo** was not changed. Continue with its revenue chart in [path 4](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area).
-
-
-[Home](https://github.com/stefanofante/visualdb/wiki) · [Previous](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV) · [Next](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area)
+[Home](https://github.com/stefanofante/visualdb/wiki) | [Previous · Import sales from a CSV file](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV) | [Next · Trace revenue to individual sales](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area)

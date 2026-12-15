@@ -1,25 +1,32 @@
 # DBVisual user guide
 
-Start from **Home**. Open an existing file or try a worked example with a personal copy of the demo. These pages follow the source version on [master](https://github.com/stefanofante/visualdb/tree/master). Installed releases can have different controls. Some illustrations show an earlier layout.
+[DBVisual 1.2.5.0 for Windows and macOS](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0) · [What changed](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/CHANGELOG.md)
 
-## Choose a path
+## Choose a task
 
-| Path | You will finish with |
+| Guide | What to check |
 | --- | --- |
-| [1. Open an existing database](https://github.com/stefanofante/visualdb/wiki/Open-an-existing-database) | The rows of an existing table, without saving a sheet. |
-| [2. Create SQLite and import CSV](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV) | A SQLite database containing two imported sales. |
-| [3. Create a sheet, form and report](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report) | Three saved views of the same data and verified edits. |
-| [4. Understand revenue by sales area](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area) | A 500 EUR pie with 60%/40% shares and traceable source rows. |
-| [5. Use the discount notebook](https://github.com/stefanofante/visualdb/wiki/Use-the-discount-notebook) | A result table and a bar changing from +4 to +10 units. |
-| [6. Trace an optical measurement](https://github.com/stefanofante/visualdb/wiki/Work-with-measurements) | A reusable dashboard with a gauge and the underlying measurements. |
-| [7. Use the assistant and MCP](https://github.com/stefanofante/visualdb/wiki/Use-the-assistant-and-MCP) | A reviewed proposal for a sheet or report and a limited external client grant. |
-| [8. Share a record form](https://github.com/stefanofante/visualdb/wiki/Share-a-record-form) | A scoped HTTPS form with an expiry and a way to revoke it. |
+| [1. Open an existing database](https://github.com/stefanofante/visualdb/wiki/Open-an-existing-database) | Open a table and check which database will receive your edits. |
+| [2. Import sales from a CSV file](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV) | Create a SQLite file and import two sales with an editable primary key. |
+| [3. Edit and report on the same sales](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report) | Save a quantity in a sheet, edit another in a form and find both changes in a report. |
+| [4. Trace revenue to individual sales](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area) | Find the sale behind the North share of January revenue. |
+| [5. Calculate the effect of a discount](https://github.com/stefanofante/visualdb/wiki/Use-the-discount-notebook) | Calculate how many more lamps you need to sell at a lower price. |
+| [6. Check an optical measurement](https://github.com/stefanofante/visualdb/wiki/Work-with-measurements) | Find the reading excluded from the mean and publish a spectrum from Python. |
+| [7. Use the assistant and connect an MCP client](https://github.com/stefanofante/visualdb/wiki/Use-the-assistant-and-MCP) | Review the data in a request and limit what a client can read. |
+| [8. Share a record form](https://github.com/stefanofante/visualdb/wiki/Share-a-record-form) | Choose which records a recipient can edit and when access ends. |
 
-## Before you start
+## Which database to use
 
-- Choose **Open demo database** on Home. The first use creates a writable copy and registers **DBVisual Demo**. Later uses preserve your edits. Older copies can have fewer sales or different definitions.
-- Paths 2 and 3 use a separate SQLite file named `training.sqlite`. Choose a writable folder and [download the training sales CSV](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/downloads/training-sales.csv).
-- Paths 4 and 5 use the original January 2026 sales. North sold six units and South sold four. The price was EUR 50 and unit production cost was EUR 30.
-- **Help** in the header works offline. Its **Online user guide** link opens this Wiki in a browser.
+**For your own data**, choose **Open database** on Home for a SQLite or DuckDB file, or **Connect to server** for a server profile. Both desktop editions include Python.
 
-[Installation and features](https://github.com/stefanofante/visualdb#readme)
+**For the import and editing guides**, [download training-sales.csv](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/downloads/training-sales.csv) and use a separate file named `training.sqlite`. In the editing exercise, you will change two quantities in that file.
+
+**For sales, notebooks and measurements**, choose **Home → Open demo database** in the standard edition. DBVisual creates a personal copy the first time and keeps your changes. The guide uses the original values in the 1.2.5.0 sample. If yours differ, check the selected dates, filters and saved edits. Earlier copies can contain fewer sales.
+
+[![Demo index with links to the source rows, analyses and notebooks](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/demo-chooser.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/demo-chooser.png)
+
+## Find a command
+
+Open **Help** in the top bar for the offline manual. In a narrow window, expand **Guide topics**. **Back to app** returns to the editor. **Online user guide** opens this Wiki in a browser.
+
+[Installation instructions](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/README.md) · [MCP guide](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/docs/mcp.md)

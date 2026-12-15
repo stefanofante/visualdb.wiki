@@ -1,18 +1,12 @@
-# 5. Use the discount notebook
+# 5. Calculate the effect of a discount
 
-[Home](https://github.com/stefanofante/visualdb/wiki) · [Previous](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area)
+How many extra lamps would you have to sell after a 10% discount to keep January’s €200 gross margin? The demo notebook calculates the answer from the [two January sales](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area).
 
-**Question:** if I offer a discount, how many extra units must I sell to keep the same gross margin?
+## Run the January calculation
 
-**Before you start:** use the fresh January demo sales, not `training_sales`. The period contains **10 units** of Desk lamp in total, sold at **50 EUR** each, with production unit cost **30 EUR**. Current revenue is **500 EUR**, production cost **300 EUR**, and gross margin **200 EUR**. Purchase spending is separate and is not subtracted again.
-
-## 1. Open the notebook from Home
-
-Choose **Home → Open demo database**. Find **Discount impact — Python notebook** and click **Open notebook**. The notebook is named **Discount impact**, with input **Report “Sales notebook input”**. Opening it executes no cell.
-
-[![Sample database entry for the Discount impact notebook](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-open-notebook.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-open-notebook.png)
-
-The first Python cell contains the choices. Keep this period and area for the worked example:
+1. Choose **Home → Open demo database**. Under **Discount impact — Python notebook**, choose **Open notebook**.
+2. Check the input above the toolbar. It should be the report **Sales notebook input**. Opening the notebook leaves its four cells idle.
+3. Find the first Python cell. The introduction is cell 1, so the settings are in cell 2.
 
 ```python
 discount = 0.10
@@ -21,77 +15,63 @@ period_end = "2026-01-31"
 sales_area = "All"
 ```
 
-The discount is a fraction: **0.10 means 10%**. The following cells read sales, calculate results and publish the outputs. To reproduce a clean run, click **Restart kernel**, confirm **Restart kernel** if asked, wait for **Kernel: idle**, then click **Run all**. Restart clears variables, not the cell text. Do not run only the calculation cell before the choices cell.
+[![Discount impact before execution with the input report, Run all button and January settings](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/discount-start.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/discount-start.png)
 
-[![Notebook toolbar with Run all and the initial parameter cell](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-notebook-run-all.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-notebook-run-all.png)
+Choose **Run all**. Wait for **Kernel: idle** and scroll to **Discount impact by product**. Brackets show the execution order. `[*]` marks the running cell. If execution stops, expand the output of the first failed cell to find the line that caused the error.
 
-## Run the right cells
+## Why the chart shows four extra lamps
 
-The number on the left identifies the position of a cell. The number in brackets shows when it ran in this kernel. Select the calculation and use **Run through this cell** to run its inputs first. **Run from this cell** uses the inputs already in memory. After changing the discount, use **Run all**. If the calculation is out of date, publishing stops. The January totals after discount are EUR 450 revenue and EUR 150 margin at 10%, then EUR 400 and EUR 100 at 20%.
+At full price, each lamp earns €50 − €30 = €20. Ten lamps earn **€200**. The production cost already accounts for the cost of making each lamp. Supplier purchases are tracked separately.
 
-Use **Shift+Enter** to run and advance, **Ctrl+Enter** to stay or **Alt+Enter** to insert a new cell. **Ctrl+Space** completes variable names and `dbv` calls. Inspect the active variables and fields from the toolbar. Undo and redo cover structural edits. If you close before saving, reopen the notebook and review the local code draft before running it.
+At a 10% discount, the selling price falls to €45 and the margin to €15 per lamp. Selling 13 lamps earns €195. Selling **14** earns €210, so the smallest whole number that covers €200 is 14. The bar shows the **four additional lamps** needed beyond the original ten.
 
-Expand the output to browse published rows in groups of 200 or drag the lower edge of a chart to resize it. An ordinary table preview shows up to 200 rows. A publication can hold 50,000 rows. Save after execution finishes to retain the results. A failed or interrupted cell discards its pending publications.
+## Change the discount
 
-## Reuse a calculation
+Change `discount` in cell 2 to `0.20` and choose **Run all** again. The revenue and margin columns below use the original ten units. The last two columns show how many units it would take to recover €200.
 
-Link a saved table to a report and create a dashboard from the report. Choose a published scalar in the formula editor of a sheet. If the source rows change, return to the producing cell and recalculate before refreshing the consumer. Authorized MCP reads check the same saved result and return the total row count and a partial-response flag.
+| Discount | Revenue on 10 | Margin on 10 | Total units needed | Extra units |
+| --- | ---: | ---: | ---: | ---: |
+| 10% | €450 | €150 | 14 | 4 |
+| 20% | €400 | €100 | 20 | 10 |
+| 40% | €300 | €0 | No solution | No solution |
 
-For ACUSTICA, choose the Python action beside a saved input or result. On a workbook source tab, search by cell address or formula and open its coordinates, values and formulas in a notebook. Check the source name and scope before running the first cell.
+[![The 20% discount leaves €100 of margin and requires ten extra lamps](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/discount-10.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/discount-10.png)
 
-## 2. Check the 10% result
+Select the bar. **Chart value details** shows a single product in the result. The input report contains ten sales across all dates. Only sales **1** and **2** contributed to this January calculation.
 
-Wait for **Kernel: idle** and scroll below the publishing cell. Find **Published: Discount impact by product**. The table names its notebook and producing cell. The first columns show the existing sales and discounted margin:
+[![The product result and the two sales that contributed to it](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/discount-rows.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/discount-rows.png)
 
-[![10 percent result: quantity 10, revenue 500, cost 300 and original margin 200](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-10-table.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-10-table.png)
+Try `discount = 0.40`. The price now equals the €30 unit cost. Each additional sale earns zero, so **Margin cannot be recovered by increasing volume**. The chart omits the bar. The calculation assumes the extra units sell at the same discounted price and have the same unit cost.
 
-Scroll that table horizontally to **required_total_units**, **additional_units** and **status**. They should read **14**, **4** and **Recoverable**.
+## Compare products with the same name
 
-[![10 percent result columns showing 14 total units and 4 additional units](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-10-table-results.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-10-table-results.png)
+Set the dates to `2026-04-01` and `2026-04-30`, `sales_area = "North"` and `discount = 0.10`. Run all cells. For product **102**, ten lamps bring in €900 after the discount. Production costs €600, leaving **€300**, or **33.33%** of discounted revenue.
 
-The published chart **Additional units needed to maintain gross margin** has a horizontal Desk lamp bar of **4**. Its title identifies **discount 10%**, **2026-01-01 to 2026-01-31** and **area All**.
+Change the area to `"All"` and run again. Product **101** also appears as **Desk lamp**. Its April revenue is zero, so its margin percentage is blank. Use `product_id` to tell the two products apart.
 
-[![Horizontal chart showing 4 additional units for a 10 percent discount](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-10-chart.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-10-chart.png)
+## Find and rerun a cell
 
-The arithmetic is: discounted unit price **45 EUR**, unit margin **45 − 30 = 15 EUR**, required quantity **ceil(200 / 15) = 14**, and additional quantity **14 − 10 = 4**. At the original 10-unit quantity, discounted revenue is 450 EUR and discounted margin is 150 EUR.
+- Use **Go to cell** to search by number or first-line text. The numbered button beside an outdated result takes you to the first cell to rerun. Moving there leaves the code idle.
+- **Run through this cell** starts at the top and includes the selected cell. **Run from this cell** uses the variables already in memory and continues to the end. Use **Restart and execute all cells** for a fresh calculation.
+- **Ctrl+Enter** runs in place. On macOS, **Command+Enter** also works. **Shift+Enter** runs and advances. **Alt+Enter** inserts a Python cell after running. **Ctrl+Space** completes names and `dbv` calls.
+- Open **Variables and data** to inspect inputs. **Interrupt** stops a running cell. If it keeps running, restart the kernel.
 
-## 3. Change the discount to 20% and rerun
+You can move, duplicate or convert a cell and undo those changes. The cell number marks its current position. The number in brackets records when the code ran. After reordering calculations, rerun their dependencies before using an older output.
 
-Return to the first Python cell. Change only `discount = 0.10` to `discount = 0.20`; keep the two dates and `sales_area = "All"` unchanged. The edit alone does not recalculate existing outputs.
+## Save and reuse a result
 
-[![Editable first cell changed to discount 0.20](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-parameter.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-parameter.png)
+Wait for the publishing cell to finish before saving. An error, interruption or edit to a running cell discards its unfinished results. A table preview shows at most 200 rows. A published table can hold 50,000 rows, in pages of 200.
 
-Click **Run all** again and wait for **Kernel: idle**. The new table must show discounted revenue **400 EUR**, discounted margin **100 EUR** and discounted unit margin **10 EUR**.
+Under the published table, choose **Save notebook and link to report**. Name and save the report. Choose **Dashboard** to select a field and aggregation. To use a single value such as **Discounted margin** in a sheet formula, choose **Insert a notebook value**. The report reads the saved result without running Python. After changing an input, rerun through the publishing cell and save again.
 
-[![20 percent table showing discounted revenue 400 and unit margin 10](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-table.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-table.png)
+**Clear outputs** asks for confirmation. Save again to remove results from the file. Variables stay in memory until you restart or close the kernel. If the file changed on disk, export your edits as `.ipynb` before reopening. Recovering a local draft restores the code without running it.
 
-Scroll right: **required_total_units = 20** and **additional_units = 10**, with **discount_percent = 20**, the same period and **sales_area = All**.
+Review imported code before running it. Python has your account’s permissions. This example leaves sales unchanged. A cell that calls `dbv.apply` prepares a proposal. Open **Review write** above the cells, check the table, keys and values, then choose **Write to database** or **Discard**.
 
-[![20 percent result columns showing 20 total units and 10 additional units](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-table-results.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-table-results.png)
+## Open workbook data in ACUSTICA
 
-The bar now reaches **10**, and the chart title says **discount 20%**.
+In the ACUSTICA edition, choose the Python action beside a saved sheet or report. From a workbook source tab, search by cell address or formula and open the selection in a notebook to inspect its coordinates, values and formulas. Check the source and selected case before running a cell.
 
-[![Updated horizontal chart showing 10 additional units at 20 percent](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-chart.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-chart.png)
+---
 
-Check: discounted unit price **40 EUR**, unit margin **40 − 30 = 10 EUR**, total quantity **ceil(200 / 10) = 20**, extra quantity **20 − 10 = 10**.
-
-## 4. Identify the inputs and producing cell
-
-Click the Desk lamp bar. **Chart value details** identifies the notebook, producing cell and published result. The linked **Input result rows** show the January sales with **sale_id 1 and 2**, their dates/areas, **quantity**, **unit_price_eur** and **production_unit_cost_eur**. The output also publishes **Sales rows used — ...**. Close the dialog when finished.
-
-[![Notebook chart detail with the output row and linked input sales](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-lineage.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/05-discount-20-lineage.png)
-
-The input report covers all sales. The period and area you chose determine which ones enter the calculation. The January result links only sales 1 and 2.
-
-**Interpretation:** additional units are assumed to have the same quantity-weighted discounted price and average production cost as the selected product/period. This is a scenario, not a demand forecast. Products already losing money are identified separately. A positive original margin with zero or negative discounted unit margin is labeled **Margin cannot be recovered by increasing volume**; no misleading zero bar is drawn.
-
-Use **Save** to keep your edited notebook, if desired. The revenue pie remains available separately through **Home → Open demo database → Sales, costs and margins → Open analysis**. The notebook does not change the underlying sale quantities or prices.
-
-## Try two products with the same name
-
-In a fresh demo, set the start and end dates to `2026-04-01` and `2026-04-30`. Choose `North` and `discount = 0.10`. Run all cells. For product 102, ten units at EUR 100 give EUR 900 after the discount. Production costs EUR 600. The EUR 300 margin is 33.33% of the discounted revenue.
-
-Select `All` and run again. Product 101 has the same name and zero revenue. Its margin percentage is undefined. Check the distinct identifiers and the input rows. Link **Discounted revenue** to a report or use **Discounted margin** as a scalar in a sheet formula.
-
-
-[Home](https://github.com/stefanofante/visualdb/wiki) · [Previous](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area)
+[Home](https://github.com/stefanofante/visualdb/wiki) | [Previous · Trace revenue to individual sales](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area) | [Next · Check an optical measurement](https://github.com/stefanofante/visualdb/wiki/Work-with-measurements)
