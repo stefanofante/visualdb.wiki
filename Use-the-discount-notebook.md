@@ -70,7 +70,14 @@ Review imported code before running it. Python has your account’s permissions.
 
 ## Open workbook data in ACUSTICA
 
-In the ACUSTICA edition, choose the Python action beside a saved sheet or report. From a workbook source tab, search by cell address or formula and open the selection in a notebook to inspect its coordinates, values and formulas. Check the source and selected case before running a cell.
+In the 1.2.6.0 source, choose **Home → Open demo database → ACUSTICA**.
+In 1.2.5.0, open the separate ACUSTICA application. Choose a workbook and
+use the Python action on the calculation page to read the selected input sheet.
+
+To inspect the original workbook, select a source tab and search for a cell
+address or formula. The Python action on that tab opens a notebook for the
+whole tab. Check the cell coordinates and the selected case before running
+the code.
 
 ---
 
