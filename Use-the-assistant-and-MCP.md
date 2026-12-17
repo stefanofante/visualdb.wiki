@@ -1,7 +1,5 @@
 # 7. Use the assistant and connect an MCP client
 
-[Italiano](https://github.com/stefanofante/visualdb/wiki/Assistente-e-MCP)
-
 Use **AI assistant** in DBVisual to draft a report. Use **Settings → AI & MCP** to give a separate client access to selected data or saved objects. The two features work independently and start disabled.
 
 ## Draft a January sales report

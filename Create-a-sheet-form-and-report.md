@@ -1,7 +1,5 @@
 # 3. Edit and report on the same sales
 
-[Italiano](https://github.com/stefanofante/visualdb/wiki/Foglio-maschera-e-report)
-
 Open `training.sqlite` from the [CSV import](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV). In this exercise you will change two quantities in `training_sales`. The sheet, form and report all use that table. The separate demo database keeps its original sales.
 
 ## Change the North sale in a sheet

@@ -1,7 +1,5 @@
 # 1. Open an existing database
 
-[Italiano](https://github.com/stefanofante/visualdb/wiki/Aprire-un-database)
-
 ## Open a file or connect to a server
 
 1. On **Home**, choose **Open database** for an existing SQLite or DuckDB file. Extract ZIP archives first. In web mode, enter the path on the computer running DBVisual.

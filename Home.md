@@ -1,6 +1,6 @@
 # DBVisual user guide
 
-[Guida italiana](https://github.com/stefanofante/visualdb/wiki/Guida-italiana) · [DBVisual 1.2.5.0 · 15 December 2026](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0) · [What changed](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/CHANGELOG.md)
+[DBVisual 1.2.5.0 · 15 December 2026](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0) · [What changed](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/CHANGELOG.md)
 
 ## Download DBVisual
 
@@ -15,10 +15,10 @@
 
 Both editions include Python. On Windows 10 or 11 x64, run the installer. On an Apple Silicon Mac, copy the app from the disk image to Applications. Check [file sizes, SHA-256 digests and requirements](https://github.com/stefanofante/visualdb/blob/master/docs/packaging.md).
 
-## Excel and database tools in the development source
+## Excel and database tools in the 1.2.6.0 source
 
 The installers above are for 1.2.5.0. These steps apply to the
-[current source](https://github.com/stefanofante/visualdb/tree/master).
+[current source](https://github.com/stefanofante/visualdb/tree/master). See [changes in 1.2.6.0](https://github.com/stefanofante/visualdb/blob/master/CHANGELOG.md).
 
 1. Choose **Import Excel**, check the worksheet and range, and select the key
    fields. For a composite relationship, map every field of the parent key.

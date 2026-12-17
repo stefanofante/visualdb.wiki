@@ -1,1 +1,1 @@
-[English](https://github.com/stefanofante/visualdb/wiki) · [Guida italiana](https://github.com/stefanofante/visualdb/wiki/Guida-italiana) · [DBVisual 1.2.5.0](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0) · **Help** / **Aiuto**
+[User guide](https://github.com/stefanofante/visualdb/wiki) · [DBVisual 1.2.5.0](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0) · **Help**
