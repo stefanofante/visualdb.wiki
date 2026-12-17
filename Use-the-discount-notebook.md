@@ -1,5 +1,7 @@
 # 5. Calculate the effect of a discount
 
+[Italiano](https://github.com/stefanofante/visualdb/wiki/Sconto-con-Python)
+
 How many extra lamps would you have to sell after a 10% discount to keep January’s €200 gross margin? The demo notebook calculates the answer from the [two January sales](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area).
 
 ## Run the January calculation

@@ -1,6 +1,6 @@
 ## DBVisual 1.2.5.0
 
-[User guide](https://github.com/stefanofante/visualdb/wiki) · [Downloads](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0)
+[Guida italiana](https://github.com/stefanofante/visualdb/wiki/Guida-italiana) · [User guide](https://github.com/stefanofante/visualdb/wiki) · [Downloads](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0)
 
 ### Files and records
 
@@ -18,3 +18,14 @@
 
 - [7. Use the assistant and connect an MCP client](https://github.com/stefanofante/visualdb/wiki/Use-the-assistant-and-MCP)
 - [8. Share a record form](https://github.com/stefanofante/visualdb/wiki/Share-a-record-form)
+
+### Guide in italiano
+
+- [1. Aprire un database](https://github.com/stefanofante/visualdb/wiki/Aprire-un-database)
+- [2. Importare due vendite da CSV](https://github.com/stefanofante/visualdb/wiki/Importare-un-CSV)
+- [3. Usare foglio, maschera e report](https://github.com/stefanofante/visualdb/wiki/Foglio-maschera-e-report)
+- [4. Riscontrare i ricavi per area](https://github.com/stefanofante/visualdb/wiki/Ricavi-per-area)
+- [5. Calcolare lo sconto con Python](https://github.com/stefanofante/visualdb/wiki/Sconto-con-Python)
+- [6. Verificare le misure ottiche](https://github.com/stefanofante/visualdb/wiki/Misure-ottiche)
+- [7. Configurare assistente e MCP](https://github.com/stefanofante/visualdb/wiki/Assistente-e-MCP)
+- [8. Condividere una maschera](https://github.com/stefanofante/visualdb/wiki/Condividere-una-maschera)

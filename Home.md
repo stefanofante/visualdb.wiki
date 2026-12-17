@@ -1,13 +1,26 @@
 # DBVisual user guide
 
-[DBVisual 1.2.5.0 for Windows and macOS](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0) · [What changed](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/CHANGELOG.md)
+[Guida italiana](https://github.com/stefanofante/visualdb/wiki/Guida-italiana) · [DBVisual 1.2.5.0 · 15 December 2026](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0) · [What changed](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/CHANGELOG.md)
+
+## Download DBVisual
+
+| Edition | Download | Bytes |
+| --- | --- | ---: |
+| Standard | [Windows x64 (.exe)](https://github.com/stefanofante/visualdb/releases/download/v1.2.5.0/DBVisual-1.2.5.0-Windows-x64-Setup.exe) | 356660100 |
+| Standard | [macOS ARM64 (.dmg)](https://github.com/stefanofante/visualdb/releases/download/v1.2.5.0/DBVisual-1.2.5.0-macOS-arm64.dmg) | 84347752 |
+| ACUSTICA | [Windows x64 (.exe)](https://github.com/stefanofante/visualdb/releases/download/v1.2.5.0/DBVisual-ACUSTICA-1.2.5.0-Windows-x64-Setup.exe) | 357679711 |
+| ACUSTICA | [macOS ARM64 (.dmg)](https://github.com/stefanofante/visualdb/releases/download/v1.2.5.0/DBVisual-ACUSTICA-1.2.5.0-macOS-arm64.dmg) | 85148201 |
+
+**Standard** starts on Home with seven examples. **ACUSTICA** opens ten acoustics workbooks, each with its own editable SQLite file. Select a workbook to inspect source cells, recalculate a formula and compare its chart. Use **Home** to return to the catalogue.
+
+Both editions include Python. On Windows 10 or 11 x64, run the installer. On an Apple Silicon Mac, copy the app from the disk image to Applications. Check [file sizes, SHA-256 digests and requirements](https://github.com/stefanofante/visualdb/blob/master/docs/packaging.md).
 
 ## Choose a task
 
 | Guide | What to check |
 | --- | --- |
 | [1. Open an existing database](https://github.com/stefanofante/visualdb/wiki/Open-an-existing-database) | Open a table and check which database will receive your edits. |
-| [2. Import sales from a CSV file](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV) | Create a SQLite file and import two sales with an editable primary key. |
+| [2. Import sales from a CSV file](https://github.com/stefanofante/visualdb/wiki/Create-SQLite-and-import-CSV) | Create a SQLite file and import two sales with a primary key so you can edit the rows. |
 | [3. Edit and report on the same sales](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report) | Save a quantity in a sheet, edit another in a form and find both changes in a report. |
 | [4. Trace revenue to individual sales](https://github.com/stefanofante/visualdb/wiki/Understand-revenue-by-area) | Find the sale behind the North share of January revenue. |
 | [5. Calculate the effect of a discount](https://github.com/stefanofante/visualdb/wiki/Use-the-discount-notebook) | Calculate how many more lamps you need to sell at a lower price. |
@@ -29,4 +42,4 @@
 
 Open **Help** in the top bar for the offline manual. In a narrow window, expand **Guide topics**. **Back to app** returns to the editor. **Online user guide** opens this Wiki in a browser.
 
-[Installation instructions](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/README.md) · [MCP guide](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/docs/mcp.md)
+[Installation instructions](https://github.com/stefanofante/visualdb/blob/master/README.md) · [MCP guide](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/docs/mcp.md)

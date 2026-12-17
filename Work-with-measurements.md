@@ -1,5 +1,7 @@
 # 6. Check an optical measurement
 
+[Italiano](https://github.com/stefanofante/visualdb/wiki/Misure-ottiche)
+
 The optical dashboard loads 94 readings but uses 93 to calculate the mean. One reading has zero incident power. Dividing by zero would make its transmittance undefined.
 
 ## Find the excluded reading

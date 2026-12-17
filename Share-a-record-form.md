@@ -1,5 +1,7 @@
 # 8. Share a record form
 
+[Italiano](https://github.com/stefanofante/visualdb/wiki/Condividere-una-maschera)
+
 Give a recipient access to the North sale in the [Training sales form](https://github.com/stefanofante/visualdb/wiki/Create-a-sheet-form-and-report). Start with **Read only** so you can check what the recipient sees before allowing any edits.
 
 ## Start the HTTPS service

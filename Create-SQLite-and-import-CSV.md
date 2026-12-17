@@ -1,5 +1,7 @@
 # 2. Import sales from a CSV file
 
+[Italiano](https://github.com/stefanofante/visualdb/wiki/Importare-un-CSV)
+
 [Download training-sales.csv](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/downloads/training-sales.csv). If the browser displays the rows, use **Save as** and keep the `.csv` extension. The file contains two sales of desk lamps. It uses UTF-8 and has column names in the first row.
 
 ## Create the database

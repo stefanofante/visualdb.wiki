@@ -1,5 +1,7 @@
 # 4. Trace revenue to individual sales
 
+[Italiano](https://github.com/stefanofante/visualdb/wiki/Ricavi-per-area)
+
 The North slice accounts for 60% of January revenue. You can trace the €300 behind it to a single sale.
 
 ## Select January in the demo database
