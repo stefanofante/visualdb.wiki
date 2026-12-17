@@ -42,4 +42,4 @@ Both editions include Python. On Windows 10 or 11 x64, run the installer. On an 
 
 Open **Help** in the top bar for the offline manual. In a narrow window, expand **Guide topics**. **Back to app** returns to the editor. **Online user guide** opens this Wiki in a browser.
 
-[Installation instructions](https://github.com/stefanofante/visualdb/blob/master/README.md) · [MCP guide](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/docs/mcp.md)
+[Installation instructions](https://github.com/stefanofante/visualdb/blob/master/README.md) · [MCP specification](https://github.com/stefanofante/visualdb/blob/master/docs/spec.md#1176-local-model-context-protocol-server)

@@ -11,7 +11,7 @@
 | ACUSTICA | [Windows x64 (.exe)](https://github.com/stefanofante/visualdb/releases/download/v1.2.5.0/DBVisual-ACUSTICA-1.2.5.0-Windows-x64-Setup.exe) | 357679711 |
 | ACUSTICA | [macOS ARM64 (.dmg)](https://github.com/stefanofante/visualdb/releases/download/v1.2.5.0/DBVisual-ACUSTICA-1.2.5.0-macOS-arm64.dmg) | 85148201 |
 
-Su Windows 10 o 11 x64 esegui il programma di installazione e apri l’edizione dal menu Start. Su Mac con chip Apple apri l’immagine disco e trascina l’app in Applicazioni. Prima dell’installazione verifica [dimensioni, SHA-256 e requisiti](https://github.com/stefanofante/visualdb/blob/master/docs/installazione.md).
+Su Windows 10 o 11 x64 esegui il programma di installazione e apri l’edizione dal menu Start. Su Mac con chip Apple apri l’immagine disco e trascina l’app in Applicazioni. Prima dell’installazione verifica [dimensioni, SHA-256 e requisiti](https://github.com/stefanofante/visualdb/blob/master/docs/packaging.md).
 
 **Standard** si apre sulla Home. Puoi usare un archivio esistente o scegliere **Apri database demo**. **ACUSTICA** apre il catalogo di dieci quaderni. Ogni quaderno ha un database SQLite modificabile. Per esempio, nel quaderno di analisi tonale puoi controllare le formule delle celle e confrontare cinque grafici. Con **Home** torni al catalogo. Entrambe le edizioni includono Python.
 

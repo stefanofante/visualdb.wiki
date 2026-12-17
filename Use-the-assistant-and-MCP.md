@@ -49,7 +49,7 @@ Save the [discount calculation](https://github.com/stefanofante/visualdb/wiki/Us
 
 Reading a saved result leaves Python idle. If MCP rejects an outdated or failed result, correct the source or code, rerun the publishing cell and save again. Compare the total row count with the returned rows and check whether the response is partial.
 
-Review incoming proposals locally under **Proposals to review**. Choose **Revoke** to block further requests. The [MCP guide](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/docs/mcp.md) lists the available tools, limits and client configuration.
+Review incoming proposals locally under **Proposals to review**. Choose **Revoke** to block further requests. The [MCP specification](https://github.com/stefanofante/visualdb/blob/master/docs/spec.md#1176-local-model-context-protocol-server) describes supported data sources, transports and access limits.
 
 ---
 
