@@ -15,6 +15,29 @@
 
 Both editions include Python. On Windows 10 or 11 x64, run the installer. On an Apple Silicon Mac, copy the app from the disk image to Applications. Check [file sizes, SHA-256 digests and requirements](https://github.com/stefanofante/visualdb/blob/master/docs/packaging.md).
 
+## Excel and database tools in the development source
+
+The installers above are for 1.2.5.0. These steps apply to the
+[current source](https://github.com/stefanofante/visualdb/tree/master).
+
+1. Choose **Import Excel**, check the worksheet and range, and select the key
+   fields. For a composite relationship, map every field of the parent key.
+   Review the row counts and SQL before loading.
+2. Choose **Create application from Excel**. In the worksheet map, follow ← to
+   the source and → to a sheet that uses its values. A hidden sheet can supply
+   calculations. Macros stay in the original file and cannot run in DBVisual.
+   Check unresolved formulas and compare results with a fresh Excel calculation.
+3. Save a measure to reuse in a result form. Use **Explain change** to inspect
+   contributions. A partial period cannot establish the change in the full total.
+4. In **Compare**, the observed value times the factor is expressed in reference
+   units. Use 0.001 for grams against kilograms. Check the preview and direction
+   before accepting a write. Deletions require separate confirmation.
+
+To distribute an application, export it and bind the package to local connections
+at installation. Review the permitted actions in Runtime. Test local rules before
+enabling them. For an assistant draft, review the shared fields and each proposed
+object before saving.
+
 ## Choose a task
 
 | Guide | What to check |

@@ -15,6 +15,32 @@ Su Windows 10 o 11 x64 esegui il programma di installazione e apri l’edizione 
 
 **Standard** si apre sulla Home. Puoi usare un archivio esistente o scegliere **Apri database demo**. **ACUSTICA** apre il catalogo di dieci quaderni. Ogni quaderno ha un database SQLite modificabile. Per esempio, nel quaderno di analisi tonale puoi controllare le formule delle celle e confrontare cinque grafici. Con **Home** torni al catalogo. Entrambe le edizioni includono Python.
 
+## Excel e database nella versione in sviluppo
+
+Gli installer in questa pagina sono della 1.2.5.0. Le istruzioni seguenti
+riguardano il [codice in sviluppo](https://github.com/stefanofante/visualdb/tree/master).
+
+1. Scegli **Importa Excel**, controlla foglio e intervallo e indica i campi
+   chiave. Per una relazione composta associa ogni campo della chiave padre.
+   Controlla il numero di righe e il codice SQL prima di importare.
+2. Scegli **Crea applicazione da Excel**. Nella mappa dei fogli segui ← per
+   risalire all’origine e → per vedere quale scheda usa i valori. Il calcolo
+   può dipendere anche da fogli nascosti. Le macro rimangono nel file originale
+   e DBVisual le esclude. Controlla le formule irrisolte e confronta i risultati
+   con un nuovo calcolo in Excel.
+3. Salva una misura e riutilizzala in una maschera dei risultati. Controlla il
+   contributo di ciascuna chiave alla variazione. Se il periodo è incompleto,
+   la variazione dell’intero totale resta da verificare.
+4. Nel confronto moltiplica il dato osservato per il fattore che lo porta
+   nell’unità del riferimento. Per passare dai grammi ai chilogrammi usa 0.001.
+   Prima di applicare le correzioni controlla direzione e valori in anteprima.
+   Le eliminazioni richiedono una conferma separata.
+
+Per distribuire un’applicazione, esporta il pacchetto e associalo alle
+connessioni locali durante l’installazione. Controlla le azioni consentite nel
+Runtime. Prova le regole locali prima di attivarle. Se usi l’assistente, verifica
+quali campi condividi e controlla ogni oggetto proposto prima di salvarlo.
+
 ## Scegliere una prova
 
 | Guida | Risultato |
