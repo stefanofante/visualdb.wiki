@@ -70,7 +70,7 @@ Review imported code before running it. Python has your account’s permissions.
 
 ## Open workbook data in ACUSTICA
 
-In the 1.2.6.0 source, choose **Home → Open demo database → ACUSTICA**.
+In DBVisual 1.2.6.0, choose **Home → Open demo database → ACUSTICA**.
 In 1.2.5.0, open the separate ACUSTICA application. Choose a workbook and
 use the Python action on the calculation page to read the selected input sheet.
 

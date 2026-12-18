@@ -1,24 +1,27 @@
 # DBVisual user guide
 
-[DBVisual 1.2.5.0 · 15 December 2026](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0) · [What changed](https://github.com/stefanofante/visualdb/blob/v1.2.5.0/CHANGELOG.md)
+[DBVisual 1.2.6.0 · 18 December 2026](https://github.com/stefanofante/visualdb/releases/tag/v1.2.6.0) · [What changed](https://github.com/stefanofante/visualdb/blob/v1.2.6.0/CHANGELOG.md)
 
-## Download DBVisual 1.2.5.0
+## Download DBVisual 1.2.6.0
 
-| Edition | Download | Bytes |
-| --- | --- | ---: |
-| Standard | [Windows x64 (.exe)](https://github.com/stefanofante/visualdb/releases/download/v1.2.5.0/DBVisual-1.2.5.0-Windows-x64-Setup.exe) | 356660100 |
-| Standard | [macOS ARM64 (.dmg)](https://github.com/stefanofante/visualdb/releases/download/v1.2.5.0/DBVisual-1.2.5.0-macOS-arm64.dmg) | 84347752 |
-| ACUSTICA | [Windows x64 (.exe)](https://github.com/stefanofante/visualdb/releases/download/v1.2.5.0/DBVisual-ACUSTICA-1.2.5.0-Windows-x64-Setup.exe) | 357679711 |
-| ACUSTICA | [macOS ARM64 (.dmg)](https://github.com/stefanofante/visualdb/releases/download/v1.2.5.0/DBVisual-ACUSTICA-1.2.5.0-macOS-arm64.dmg) | 85148201 |
+| Download | Bytes |
+| --- | ---: |
+| [Windows x64 (.exe)](https://github.com/stefanofante/visualdb/releases/download/v1.2.6.0/DBVisual-1.2.6.0-Windows-x64-Setup.exe) | 357500761 |
+| [macOS ARM64 (.dmg)](https://github.com/stefanofante/visualdb/releases/download/v1.2.6.0/DBVisual-1.2.6.0-macOS-arm64.dmg) | 81619524 |
 
-In 1.2.5.0, **Standard** starts on Home with seven examples. **ACUSTICA** opens ten acoustics workbooks, each with its own editable SQLite file. Select a workbook to inspect source cells, recalculate a formula and compare its chart. Use **Home** to return to the catalogue.
+Both packages include Python and the ACUSTICA catalogue. On Windows 10 or
+11 x64, run the installer and open DBVisual from Start. On an Apple Silicon Mac,
+drag DBVisual from the disk image to Applications. See the [installation guide](https://github.com/stefanofante/visualdb/blob/master/docs/packaging.md#installed-application) for upgrades.
+[DBVisual 1.2.5.0](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0) had separate installers for Standard and ACUSTICA.
 
-Both editions include Python. On Windows 10 or 11 x64, run the installer. On an Apple Silicon Mac, copy the app from the disk image to Applications. Check [file sizes, SHA-256 digests and requirements](https://github.com/stefanofante/visualdb/blob/master/docs/packaging.md).
+### SHA-256
 
-## Demo catalogue and Excel tools in the 1.2.6.0 source
+```text
+80e09cad4ba3cf5892d212a4ad10c0f7e4f5aba5445b7aa465b43320e656b475  DBVisual-1.2.6.0-Windows-x64-Setup.exe
+37849c041af27b8ee00243d4c65810ceff7776d0d9b952e3cface30ec7390580  DBVisual-1.2.6.0-macOS-arm64.dmg
+```
 
-The installers above are for 1.2.5.0. These steps apply to the
-[current source](https://github.com/stefanofante/visualdb/tree/master). See [changes in 1.2.6.0](https://github.com/stefanofante/visualdb/blob/master/CHANGELOG.md).
+## ACUSTICA workbooks
 
 Choose **Home → Open demo database → ACUSTICA**. The Windows and macOS
 builds each include all ten workbooks. Open one and change an input on
@@ -28,6 +31,8 @@ Use the **ACUSTICA** link above the calculation to return to the catalogue.
 The room and tonal examples keep their existing data in the demo database.
 DBVisual creates a separate SQLite file for each of the other eight workbooks
 when you first open it. Earlier ACUSTICA installations keep their own profiles.
+
+## Excel import and application design
 
 1. Choose **Import Excel**, check the worksheet and range, and select the key
    fields. For a composite relationship, map every field of the parent key.
@@ -62,11 +67,11 @@ object before saving.
 
 ## Which database to use
 
-**For your own data**, choose **Open database** on Home for a SQLite or DuckDB file, or **Connect to server** for a server profile. Both desktop editions include Python.
+**For your own data**, choose **Open database** on Home for a SQLite or DuckDB file, or **Connect to server** for a server profile.
 
 **For the import and editing guides**, [download training-sales.csv](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/downloads/training-sales.csv) and use a separate file named `training.sqlite`. In the editing exercise, you will change two quantities in that file.
 
-**For sales, notebooks and measurements**, choose **Home → Open demo database** in DBVisual (Standard in 1.2.5.0). DBVisual creates a personal copy the first time and keeps your changes. The guide uses the original values in the 1.2.5.0 sample. If yours differ, check the selected dates, filters and saved edits. Earlier copies can contain fewer sales.
+**For sales, notebooks and measurements**, choose **Home → Open demo database** in DBVisual. DBVisual creates a personal copy the first time and keeps your changes. The guide uses the values in a fresh copy. If yours differ, check the selected dates, filters and saved edits. Earlier copies can contain fewer sales.
 
 [![Demo index with links to the source rows, analyses and notebooks](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/demo-chooser.png)](https://raw.githubusercontent.com/wiki/stefanofante/visualdb/images/demo-chooser.png)
 

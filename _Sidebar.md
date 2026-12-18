@@ -1,6 +1,6 @@
-## DBVisual 1.2.5.0
+## DBVisual 1.2.6.0
 
-[User guide](https://github.com/stefanofante/visualdb/wiki) · [Downloads](https://github.com/stefanofante/visualdb/releases/tag/v1.2.5.0)
+[User guide](https://github.com/stefanofante/visualdb/wiki) · [Downloads](https://github.com/stefanofante/visualdb/releases/tag/v1.2.6.0)
 
 ### Files and records
 
